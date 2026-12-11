@@ -1,4 +1,4 @@
-import {layoutEpsilon} from './constants.js'
+import {layoutEpsilon, wrapSearchLimits} from './constants.js'
 
 /**
  * Balanced wrapping for rows of items (pills, chips, tags): as few lines as
@@ -116,7 +116,7 @@ function breakSets(widths: readonly number[], gap: number, count: number, limit:
     }
   }
   // The search is exhaustive; keep it to rows a renderer actually wraps.
-  if (widths.length > 40 || count > 6) return undefined
+  if (widths.length > wrapSearchLimits.items || count > wrapSearchLimits.lines) return undefined
   visit(0, [])
   return heavy ?? any
 }
