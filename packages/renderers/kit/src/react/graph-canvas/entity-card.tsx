@@ -14,7 +14,7 @@ import {SvgIcon} from '../icons.js'
 import {entityAliasesAttribute} from '@githubnext/projections-renderer-sdk/interactions'
 import {isMassFold} from '../../mass-fold.js'
 import {surfaceMark} from '../../surfaces.js'
-import {expanderMetrics} from '../../constants.js'
+import {expanderMetrics, cardEntryScale, expanderGap, fileIconOffset} from '../../constants.js'
 export {expanderMetrics} from '../../constants.js'
 
 export function EntityCard({node, drawing}: {node: TransitionNode; drawing: Drawing}) {
@@ -30,7 +30,7 @@ export function EntityCard({node, drawing}: {node: TransitionNode; drawing: Draw
   const opens = synthetic || isMassFold(node.id)
   const action = opens ? (props.syntheticAction?.(entity) ?? {label: `Show ${entity.label}`}) : undefined
   const expander = action?.expanded !== undefined
-  const text = cardLinesLayout(node, entity, drawing, Boolean(card), expander ? expanderMetrics.size + 4 : 0)
+  const text = cardLinesLayout(node, entity, drawing, Boolean(card), expander ? expanderMetrics.size + expanderGap : 0)
   const {fileNode, top, labelY} = text
   // Text cut short with an ellipsis, whole, for the tooltip: a diff card's long words, else the card's own text.
   const whole = card ? card.cut : text.whole
@@ -43,7 +43,7 @@ export function EntityCard({node, drawing}: {node: TransitionNode; drawing: Draw
       {...(aliases && aliases.length > 0 ? {[entityAliasesAttribute]: JSON.stringify(aliases)} : {})}
       {...surfaceMark('card')}
       {...(opens && !synthetic ? {'data-fold': action?.expanded === true ? 'open' : 'closed', 'data-projections-action': ''} : {})}
-      transform={`translate(${node.x} ${node.y}) scale(${0.9 + node.opacity * 0.1})`}
+      transform={`translate(${node.x} ${node.y}) scale(${cardEntryScale.from + node.opacity * cardEntryScale.growth})`}
       {...mark(node, emphasis)}
       opacity={node.opacity}
       className={`graph-node ${selectedId === node.id ? 'selected' : ''}${receded(node.id) ? ' receded' : ''}${mixedChange(node) ? ' pk-mixed-change' : ''}${props.holdsChanges?.(node.id) ? ' pk-holds-changes' : ''}`}
@@ -92,7 +92,7 @@ export function EntityCard({node, drawing}: {node: TransitionNode; drawing: Draw
         <path
           className="node-file-icon"
           aria-hidden="true"
-          transform={`translate(${100 - width / 2} ${(card ? top + diffCardMetrics.firstBaseline : labelY) - 4})`}
+          transform={`translate(${fileIconOffset.centre - width / 2} ${(card ? top + diffCardMetrics.firstBaseline : labelY) - fileIconOffset.raise})`}
           d="M-82.5 -7.5h6.5l3.5 3.5v11h-10z M-76 -7.5v3.5h3.5"
         />
       )}
