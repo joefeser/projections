@@ -3890,9 +3890,6 @@
   "packages/renderers/kit/src/palette.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 7
-    },
-    "constants/no-bare-numbers": {
-      "count": 54
     }
   },
   "packages/renderers/kit/src/react/components.tsx": {
@@ -4136,9 +4133,6 @@
     },
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 5
-    },
-    "constants/no-bare-numbers": {
-      "count": 49
     }
   },
   "packages/renderers/kit/src/stages.ts": {
